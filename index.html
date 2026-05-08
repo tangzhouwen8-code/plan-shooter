@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>星际防卫 · 打飞机</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- 请将汪苏泷《小星星》正版 MP3 放到 audio/xiaoxingxing.mp3（需自行准备授权文件） -->
+  <audio id="bgm" loop preload="metadata" playsinline>
+    <source src="audio/xiaoxingxing.mp3" type="audio/mpeg" />
+  </audio>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hud">
+      <span class="score">得分 <strong id="score">0</strong></span>
+      <span class="lives">生命 <strong id="lives">3</strong></span>
+      <span class="wave">波次 <strong id="wave">1</strong></span>
+    </header>
+    <canvas id="game" width="480" height="720" tabindex="0" aria-label="游戏画布"></canvas>
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h1>星际防卫</h1>
+        <p class="hint">点击画面开始 · 左右方向键或 A / D 横向移动 · 自动射击 · P 暂停</p>
+        <p class="hint hint-sub">背景音乐：自备 MP3 放到 <code>audio/xiaoxingxing.mp3</code>（文件名需一致）</p>
+        <button type="button" id="btnStart">开始游戏</button>
+      </div>
+    </div>
+    <div id="gameover" class="overlay hidden">
+      <div class="panel">
+        <h2>游戏结束</h2>
+        <p>最终得分 <strong id="finalScore">0</strong></p>
+        <button type="button" id="btnAgain">再来一局</button>
+      </div>
+    </div>
+    <p class="mobile-hint">手机：在画面上水平拖动即可左右移动（自动射击）</p>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
